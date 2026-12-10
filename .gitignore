@@ -16,3 +16,6 @@ __pycache__/
 
 # Large AI Model Weights (Optional: uncomment if your .pt files exceed GitHub's 100MB limit)
 # *.pt
+
+# Generated charts
+traffic-ai/results/analytics_*.png
