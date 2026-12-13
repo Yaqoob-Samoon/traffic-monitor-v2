@@ -28,7 +28,7 @@ const Landing = () => {
         </h1>
         
         <p className="text-xl md:text-2xl text-slate-400 mb-10 max-w-3xl mx-auto leading-relaxed">
-          Leverage AI-powered computer vision to monitor traffic flow, detect violations, and optimize city infrastructure with <span className="text-white font-semibold">military-grade precision.</span>
+          Upload road images or video to count vehicles, flag possible accidents and spot near misses, <span className="text-white font-semibold">powered by YOLOv8.</span>
         </p>
         
         <button 
@@ -43,9 +43,9 @@ const Landing = () => {
       {/* Features Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl px-6 relative z-10">
         {[
-          { icon: Zap, title: "Zero Latency", desc: " < 50ms processing time via Edge AI" },
-          { icon: Cpu, title: "Neural Precision", desc: "99.8% Object recognition accuracy" },
-          { icon: ShieldCheck, title: "Vault Security", desc: "AES-256 End-to-end encryption" }
+          { icon: Zap, title: "Vehicle Counting", desc: "Detects cars, bikes, buses, trucks and people" },
+          { icon: Cpu, title: "Two-Model Pipeline", desc: "Custom accident model cross-checked with YOLOv8s" },
+          { icon: ShieldCheck, title: "Near-Miss Alerts", desc: "Warns when pedestrians and vehicles get too close" }
         ].map((feature, idx) => (
           <motion.div
             key={idx}
