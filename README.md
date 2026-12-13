@@ -1,94 +1,74 @@
-🚦 Traffic Intelligence System V2.0
+# Traffic Intelligence System
 
-An advanced, full-stack computer vision application designed to monitor traffic, detect vehicles, and generate actionable analytics. This project integrates a powerful Python-based AI engine using YOLOv8 with a modern web ecosystem to provide a seamless user interface for traffic data visualization.
+Upload a road image or video and the system counts vehicles and people, flags possible accidents, and warns about near misses. It also works on a live webcam.
 
-🚀 Key Features
+![Landing page](docs/home.png)
 
-🧠 AI Object Detection: Utilizes PyTorch and YOLOv8 custom-trained weights (best.pt) to accurately detect and track vehicles in traffic footage.
+![A detected rear-end collision, marked with a red box](docs/accident-detection.jpg)
 
-📊 Analytics Generation: Processes detection data to generate insightful analytics and visual reports (graphs, charts).
+## How it works
 
-🌐 Full-Stack Architecture: Decoupled microservice architecture featuring a Python AI engine, a Node.js backend API, and a React frontend.
+```mermaid
+flowchart LR
+  UI[React dashboard] -->|upload, live feed| AI[Flask AI service]
+  UI -->|gallery, charts| API[Express API]
+  API -->|reads results| R[(Processed images and charts)]
+  AI -->|writes results| R
+  API --> DB[(MongoDB)]
+  AI --> M1[YOLOv8s: vehicles and people]
+  AI --> M2[Custom YOLO: accidents]
+```
 
-📈 Data Visualization: Interactive dashboard to view processed results, bounding boxes, and traffic flow metrics.
+1. **YOLOv8s** finds cars, bikes, buses, trucks, people and animals.
+2. A **custom-trained YOLO model** looks for accidents.
+3. The two are **cross-checked**: when an accident box overlaps a normally detected object by more than 0.40 IoU, it is kept only at 65% confidence or higher. This cuts false alarms.
+4. Pedestrians within 60 pixels of a vehicle raise a **near-miss** warning.
+5. A comparison view shows the webcam feed next to a **CLAHE-enhanced** version for low light.
 
-🛠️ Tech Stack
+## Tech stack
 
-AI Engine (Computer Vision):
+| Part | Tools |
+| --- | --- |
+| AI service (`traffic-ai`) | Python, Flask, PyTorch, Ultralytics YOLOv8, OpenCV, Matplotlib |
+| API (`traffic-backend`) | Node.js, Express, MongoDB, Multer |
+| Dashboard (`traffic-monitor`) | React, Vite, Tailwind CSS, Framer Motion |
 
-Python 3
+## Run it
 
-PyTorch
+You need Python 3.11 or 3.12, Node.js and MongoDB. Use three terminals.
 
-Ultralytics (YOLOv8)
-
-OpenCV & Matplotlib (Data Visualization)
-
-Frontend (Client):
-
-React.js (Vite)
-
-Tailwind CSS / Standard CSS
-
-Backend (API):
-
-Node.js
-
-Express.js
-
-💻 Installation & Setup
-
-Because this project utilizes a microservice architecture, you will need to run the AI engine, Backend, and Frontend separately.
-
-1. Clone the repository
-
-git clone https://github.com/Yaqoob-Samoon/traffic-monitor-v2.git
-cd traffic-monitor-v2
-
-
-2. Setup AI Engine (Python)
-
-Ensure you have Python installed, then open a terminal in the traffic-ai folder:
-
+```bash
+# 1. AI service: http://localhost:5000
 cd traffic-ai
-# Create a virtual environment (recommended)
 python -m venv venv
-source venv/bin/activate  # On Windows use: venv\Scripts\activate
-
-# Install dependencies
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# Run the AI server/script
 python app.py
+```
 
-
-3. Setup Backend (Node.js)
-
-Open a new terminal in the traffic-backend folder:
-
+```bash
+# 2. API: http://localhost:4000
 cd traffic-backend
+cp .env.example .env            # then add your MongoDB URI
 npm install
 npm start
+```
 
-
-4. Setup Frontend (React)
-
-Open a third terminal in the traffic-monitor folder:
-
+```bash
+# 3. Dashboard: http://localhost:5173
 cd traffic-monitor
 npm install
 npm run dev
+```
 
+On a Mac, AirPlay Receiver may already be using port 5000. Turn it off in System Settings if the AI service won't start.
 
-(Note: Depending on your specific file sizes, you may need to download the .pt YOLO model weights separately if they were excluded via .gitignore to comply with GitHub's file size limits.)
+## Limitations
 
-👨‍💻 Author
+- Accuracy has not been measured on a held-out test set yet.
+- In videos, vehicles are counted per frame and not tracked, so the same car is counted more than once.
+- Near-miss distance is measured in pixels, so it depends on the camera angle.
 
-Yaqoob Samoon
+## Author
 
-Role: MERN Stack & AI Developer
-
-LinkedIn: linkedin.com/in/yaqoob-samoon
-
-GitHub: github.com/Yaqoob-Samoon
-
+**Yaqoob Samoon** · [GitHub](https://github.com/Yaqoob-Samoon) · [LinkedIn](https://www.linkedin.com/in/yaqoob-samoon-2a981a265/)

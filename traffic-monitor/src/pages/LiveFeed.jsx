@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Play, Pause, Scan, Zap, Shield, AlertTriangle, Radio, Activity } from 'lucide-react';
+import { Play, Pause, Scan, Zap, AlertTriangle, Radio, Activity } from 'lucide-react';
 
 const LiveFeed = () => {
   const [isPlaying, setIsPlaying] = useState(true);
@@ -131,15 +131,6 @@ const LiveFeed = () => {
                     </span>
                     <div className={`w-10 h-5 rounded-full border relative transition-colors ${showAI ? 'bg-emerald-900/40 border-emerald-500/30' : 'bg-slate-700 border-slate-600'}`}>
                         <div className={`absolute top-[2px] w-3.5 h-3.5 rounded-full transition-all ${showAI ? 'right-0.5 bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]' : 'left-0.5 bg-slate-400'}`} />
-                    </div>
-                </div>
-                <div className="flex items-center justify-between">
-                    <span className="text-white font-medium flex items-center gap-3 text-sm">
-                        <div className="p-1.5 bg-blue-500/10 rounded text-blue-500"><Shield size={14}/></div>
-                        AES Encryption
-                    </span>
-                    <div className="w-10 h-5 bg-slate-700 rounded-full relative cursor-pointer opacity-50">
-                        <div className="absolute right-0.5 top-[2px] w-3.5 h-3.5 bg-slate-400 rounded-full" />
                     </div>
                 </div>
             </div>
